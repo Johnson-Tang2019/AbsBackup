@@ -1,0 +1,65 @@
+plugins {
+    id 'net.fabricmc.fabric-loom' version '1.19.7'
+}
+
+group = 'com.abyssredemption'
+version = "${mod_version}+${minecraft_version}"
+base.archivesName = 'absbackup-fabric'
+
+repositories {
+    mavenCentral()
+    maven { url = 'https://maven.fabricmc.net/' }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${minecraft_version}"
+    implementation "net.fabricmc:fabric-loader:${loader_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
+}
+
+loom {
+    splitEnvironmentSourceSets()
+    mods {
+        absbackup {
+            sourceSet sourceSets.main
+            sourceSet sourceSets.client
+        }
+    }
+}
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(25)
+    withSourcesJar()
+}
+
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+
+processResources {
+    def versions = [version: project.version, minecraft: minecraft_version,
+                    loader: loader_version, fabricApi: fabric_api_version]
+    inputs.properties versions
+    filesMatching('fabric.mod.json') { expand(versions) }
+}
+
+tasks.named('wrapper', Wrapper) {
+    gradleVersion = '9.8.0'
+    distributionType = Wrapper.DistributionType.ALL
+    distributionSha256Sum = '46ac66d47f30f3dacfdf306e0b714a91a34fb94a22ba0a744b280933f47bc0cf'
+}
+
+fabricApi {
+    configureTests {
+        createSourceSet = true
+        modId = 'absbackup_test'
+        enableGameTests = false
+        enableClientGameTests = true
+        eula = providers.gradleProperty('minecraftEula').map { it.toBoolean() }.getOrElse(false)
+    }
+}
+
+loom.runs.named('clientGameTest') {
+    runDir "build/run/clientGameTest-${minecraft_version}"
+    programArguments.addAll('--width', '960', '--height', '600', '--offlineDeveloperMode')
+    // The test server uses localhost and does not require Minecraft Services discovery.
+    systemProperties.put('minecraft.api.discovery.host', 'http://127.0.0.1:1')
+}

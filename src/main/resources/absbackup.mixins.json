@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "com.abyssredemption.absbackup.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": ["ChunkAccessAccessor", "LevelChunkAccessor"],
+  "injectors": { "defaultRequire": 1 }
+}

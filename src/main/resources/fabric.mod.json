@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "absbackup",
+  "version": "${version}",
+  "name": "AbsBackup",
+  "description": "Minecraft world snapshots, map-based chunk selection, and live chunk restoration.",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.abyssredemption.absbackup.AbsBackup"],
+    "client": ["com.abyssredemption.absbackup.client.AbsBackupClient"]
+  },
+  "mixins": ["absbackup.mixins.json"],
+  "depends": {
+    "fabricloader": ">=${loader}",
+    "fabric-api": ">=${fabricApi}",
+    "minecraft": "${minecraft}",
+    "java": ">=25"
+  }
+}

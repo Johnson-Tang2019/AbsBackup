@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "absbackup_test",
+  "version": "1.0.0",
+  "name": "AbsBackup Runtime Tests",
+  "environment": "client",
+  "entrypoints": {
+    "fabric-client-gametest": ["com.abyssredemption.absbackup.client.BackupAcceptance"]
+  },
+  "depends": {
+    "absbackup": "*",
+    "fabric-client-gametest-api-v1": "*"
+  }
+}
